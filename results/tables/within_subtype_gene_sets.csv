@@ -1,0 +1,7 @@
+gene_set,genes,median_pooled,median_within,abs_pooled_ge_0.3,abs_within_ge_0.3,abs_permuted_ge_0.3,share_linked,share_unclear,share_label
+all genes,15331,-0.033,-0.028,0.124,0.046,0.0,0.042,0.237,0.721
+subgroup marks,1203,-0.024,-0.027,0.209,0.098,0.0,0.093,0.219,0.688
+matched non-marks,1203,-0.025,-0.021,0.126,0.088,0.0,0.083,0.212,0.705
+genes under the model's top promoter CpGs,22,-0.486,-0.186,0.636,0.227,0.0,0.227,0.545,0.227
+"model CpGs, top 50 per group",99,-0.045,-0.02,0.475,0.131,,,,
+"model CpGs, all other inputs",5554,-0.012,-0.016,0.411,0.154,,,,

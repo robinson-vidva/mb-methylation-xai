@@ -1,18 +1,24 @@
-# Medulloblastoma subgroups from DNA methylation, with explanations
+# Medulloblastoma methylation: regulation or label?
 
-A learning project on public data. Nine pages, each a notebook executed end to end,
-from the question through quality control, classification, explanation, the test against
-gene expression, and the pathway and therapy angle. Code and tables:
+When DNA methylation identifies a medulloblastoma subgroup, are the marks it relies on still linked to
+gene activity, or are they mostly labels? Five pages on public data, with an appendix. Code and tables:
 [github.com/robinson-vidva/mb-methylation-xai](https://github.com/robinson-vidva/mb-methylation-xai).
 
-- [1. The question and the data](01_question_and_data.html): Why medulloblastoma, why methylation, what the four questions are, and the data.
-- [2. Quality control](02_quality_control.html): Probe filtering, beta distributions, failed probes in FFPE material, a sex check, and PCA.
-- [3. Classification](03_classification.html): Three models, two tasks, cross-validation, the held-out split, calibration, an external cohort, and sparse coverage.
-- [4. Explainability](04_explainability.html): Integrated gradients: which CpGs carry each subgroup call and which genes they sit in.
-- [5. Methylation versus expression](05_methylation_vs_expression.html): Does promoter methylation at those sites track expression in the same tumours? Concordant genes per subgroup.
-- [6. Pathways and therapy](06_pathways_and_therapy.html): Pathway enrichment, then Open Targets: which concordant genes and which drivers have drugs.
-- [7. Gene clusters and pathway flow](07_gene_clusters_and_pathway_flow.html): Gene clusters, a co-methylation network, pathway flow for Hedgehog, Wnt and the photoreceptor program, pathway activity per tumour.
-- [8. Genes: names, cancer roles and literature](08_genes_roles_and_literature.html): Every gene named: full name, oncogene or tumour suppressor status, medulloblastoma literature, Reactome pathways, and whether the methylation change fits the role.
-- [9. Conclusions](09_conclusions.html): Answers to the four questions, limits, reproducibility across operating systems, and next steps.
+- [1. The question](01_question.html): Are the marks that identify a subgroup linked to gene activity, and why the usual check misleads.
+- [2. The classifier works](02_classifier.html): Four subgroups at about 0.97 balanced accuracy, in two cohorts.
+- [3. The fair test](03_fair_test.html): Methylation against expression within subtypes: 9 percent linked, 69 percent labels.
+- [4. Linked genes and label genes](04_linked_and_label_genes.html): Which genes hold up, which do not, and the known medulloblastoma genes.
+- [5. Accuracy is not biology](05_conclusions.html): Labels alone make the diagnosis. Answer, limits and next step.
+
+## Appendix
+
+- [A1. Quality control](a1_quality_control.html): Probe filtering, beta distributions, failed probes, sex check and PCA.
+- [A2. Classification in full](a2_classification.html): Three models, two tasks, calibration, external cohort and sparse coverage.
+- [A3. Explainability](a3_explainability.html): Integrated gradients and the top CpGs per subgroup.
+- [A4. Methylation versus expression, all tumours together](a4_methylation_vs_expression.html): The usual check, differential genes and the expression layer.
+- [A5. Pathways and therapy](a5_pathways_and_therapy.html): Pathway enrichment and Open Targets.
+- [A6. Gene clusters and pathway flow](a6_gene_clusters_and_pathway_flow.html): Gene clusters, co-methylation network and pathway flow.
+- [A7. Genes: names, cancer roles and literature](a7_genes_roles_and_literature.html): Every gene annotated.
+- [A8. Literature check and reproducibility](a8_literature_and_reproducibility.html): Earlier observations checked against PubMed, and Linux against Windows.
 
 Data: GSE85212, GSE85217 (Cavalli et al. 2017), GSE54880 (Hovestadt et al. 2013), GPL13534.

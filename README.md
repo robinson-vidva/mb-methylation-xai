@@ -1,30 +1,36 @@
-# Medulloblastoma subgroups from DNA methylation, with explanations
+# Medulloblastoma methylation: regulation or label?
 
-A small, fully reproducible project on public data. It trains classifiers that
-assign medulloblastoma tumours to their molecular subgroup (WNT, SHH, Group 3,
-Group 4) and subtype (12 classes) from Illumina 450k methylation arrays, explains
-which CpG sites drive each call, and checks those explanations against gene
-expression measured in the same tumours, against pathways, and against known
-driver genes.
+**When DNA methylation identifies a medulloblastoma subgroup, are the marks it relies on still linked to
+gene activity, or are they mostly labels?**
 
-This is a first, self-taught methylation project. Everything here was built from
-public GEO files in a few days. It is not a diagnostic tool and makes no claim
-beyond what the code reproduces.
+Methylation classifiers are used to diagnose brain tumours, and the genes behind them are often read as
+biology. This project tests that reading on 763 tumours with methylation and expression from the same
+sample. The test is made within subtypes, so that differences between subgroups cannot create a link.
+
+**Answer: mostly labels.** Of 1,203 promoters that mark a subgroup, 112 (9 percent) are linked to the
+expression of their gene, 828 (69 percent) show no link and 263 (22 percent) are unclear. Classifiers that
+see only unlinked promoters still reach about 0.96 balanced accuracy with 100 genes.
+
+![correlation across all tumours against within subtypes](results/figures/within_subtype_pooled_vs_within.png)
+
+A self-taught project on public GEO files. It is not a diagnostic tool.
 
 ## Read the analysis
 
-Nine pages, each an executed notebook, in reading order. The links open the rendered pages;
-the same files are in `docs/` and the notebooks in `notebooks/`.
+1. [The question](https://robinson-vidva.github.io/mb-methylation-xai/01_question.html)
+2. [The classifier works](https://robinson-vidva.github.io/mb-methylation-xai/02_classifier.html)
+3. [The fair test](https://robinson-vidva.github.io/mb-methylation-xai/03_fair_test.html)
+4. [Linked genes and label genes](https://robinson-vidva.github.io/mb-methylation-xai/04_linked_and_label_genes.html)
+5. [Accuracy is not biology](https://robinson-vidva.github.io/mb-methylation-xai/05_conclusions.html)
 
-1. [The question and the data](https://robinson-vidva.github.io/mb-methylation-xai/01_question_and_data.html)
-2. [Quality control](https://robinson-vidva.github.io/mb-methylation-xai/02_quality_control.html)
-3. [Classification](https://robinson-vidva.github.io/mb-methylation-xai/03_classification.html)
-4. [Explainability](https://robinson-vidva.github.io/mb-methylation-xai/04_explainability.html)
-5. [Methylation versus expression](https://robinson-vidva.github.io/mb-methylation-xai/05_methylation_vs_expression.html)
-6. [Pathways and therapy](https://robinson-vidva.github.io/mb-methylation-xai/06_pathways_and_therapy.html)
-7. [Gene clusters and pathway flow](https://robinson-vidva.github.io/mb-methylation-xai/07_gene_clusters_and_pathway_flow.html)
-8. [Genes: names, cancer roles and literature](https://robinson-vidva.github.io/mb-methylation-xai/08_genes_roles_and_literature.html)
-9. [Conclusions](https://robinson-vidva.github.io/mb-methylation-xai/09_conclusions.html)
+Appendix: [quality control](https://robinson-vidva.github.io/mb-methylation-xai/a1_quality_control.html),
+[classification in full](https://robinson-vidva.github.io/mb-methylation-xai/a2_classification.html),
+[explainability](https://robinson-vidva.github.io/mb-methylation-xai/a3_explainability.html),
+[methylation versus expression, all tumours together](https://robinson-vidva.github.io/mb-methylation-xai/a4_methylation_vs_expression.html),
+[pathways and therapy](https://robinson-vidva.github.io/mb-methylation-xai/a5_pathways_and_therapy.html),
+[gene clusters and pathway flow](https://robinson-vidva.github.io/mb-methylation-xai/a6_gene_clusters_and_pathway_flow.html),
+[gene roles](https://robinson-vidva.github.io/mb-methylation-xai/a7_genes_roles_and_literature.html),
+[literature check and reproducibility](https://robinson-vidva.github.io/mb-methylation-xai/a8_literature_and_reproducibility.html).
 
 ## Data
 
@@ -61,7 +67,9 @@ scripts/08_gene_annotation.py  gene names, oncogene and tumour suppressor status
 scripts/09_expression_layer.py  five categories per gene and subgroup (concordant, expression only,
                           methylation only, same direction, neither), enrichment per layer, cancer genes
                           and the Northcott 2012 NanoString signature in the expression-only layer
-scripts/make_report.py    writes the nine report notebooks; run_all.sh executes them and exports
+scripts/10_within_subtype.py  the main test: methylation versus expression within subtypes, linked and label
+                          promoters, classifiers built on each
+scripts/make_report.py    writes the report notebooks; run_all.sh executes them and exports
                           them to docs/ as HTML
 ```
 
@@ -76,6 +84,24 @@ tumours, stratified by subtype. Feature selection uses training-set variance onl
 external cohort is masked at detection p above 0.01 and imputed with training medians.
 
 ## Results
+
+### The main test
+
+| | All tumours together | Within subtypes |
+|---|---|---|
+| 22 genes under the model's top promoter CpGs, median rho | -0.49 | -0.19 |
+| Model's top CpGs with rho of 0.3 or stronger | 47 percent | 13 percent |
+| Model's other CpGs with rho of 0.3 or stronger | 41 percent | 15 percent |
+
+- 112 of 118 links found in the training tumours hold in the test tumours.
+- With 5 genes, linked promoters classify better than unlinked ones (0.84 against 0.76 on the external cohort).
+  With 100 genes the two are close (0.969 against 0.971; 0.975 against 0.959 on the test tumours).
+- OTX2, IMPG2, AIPL1 and VRK2 are linked. RCVRN is not. The Group 3 photoreceptor program is therefore only
+  partly linked to its promoters.
+- Limits: association and not cause; promoters only; purity corrected by a proxy; no independent cohort with
+  both measurements yet.
+
+Tables: `results/tables/within_subtype_*`.
 
 ### Classification
 
@@ -148,16 +174,16 @@ region and direction in `results/tables/top_cpgs_per_group.csv`.
 
 ![top CpGs](results/figures/top_cpgs_per_group.png)
 
-### Do the explanations mean anything biologically?
+### Analyses across all tumours (appendix)
 
-This is the part the matched expression data makes possible.
+These compare all tumours together. They describe differences between subgroups and do not show regulation.
 
 1. **Promoter methylation versus expression, same tumours.** Across all 15,333 genes with
    both measurements, the median Spearman correlation between promoter methylation and
    expression is close to zero (-0.03) and only 10 percent of genes fall below -0.3. For
    the 22 genes under the model's top promoter CpGs the median is -0.49 and 59 percent
-   fall below -0.3. The CpGs the model relies on are, disproportionately, sites where
-   methylation actually tracks expression. Examples: VRK2 (rho -0.83, WNT), RBM24
+   fall below -0.3. Within subtypes the median
+   is -0.19 (see the main test). Examples: VRK2 (rho -0.83, WNT), RBM24
    (-0.82, Group 4), POU2F1 (-0.79, Group 4), AIPL1 (-0.63, Group 3).
 
    ![rho distribution](results/figures/methylation_vs_expression_rho.png)
@@ -180,7 +206,7 @@ This is the part the matched expression data makes possible.
 
 4. **Known driver genes.** A short curated list from Northcott et al. 2017 and Cavalli et
    al. 2017, checked against the array data. This is literature overlap only: the cohort
-   has no per-patient mutation calls, so nothing here tests mutation status.
+   deposit used here has no per-patient mutation calls, so nothing here tests mutation status.
    None of the driver genes appears among the model's top 50 CpGs, which is expected:
    drivers are defined by mutation or structural events, not by their own promoter
    methylation. Three drivers are concordant in their group: GLI2 in SHH (promoter
@@ -200,11 +226,10 @@ This is the part the matched expression data makes possible.
 
 6. **Pathway flow.** Concordant genes cluster into subgroup blocks and form a co-methylation
    network with one community per lineage. Placing the Hedgehog, Wnt and photoreceptor pathways in
-   signalling order shows two modes of activation. In SHH and WNT tumours the pathway targets (PTCH1,
+   signalling order shows a contrast. In SHH and WNT tumours the pathway targets (PTCH1,
    GLI1, MYCN; AXIN2, LEF1, NKD1) are strongly over-expressed with flat promoter methylation, the mark
-   of activation by mutation. In Group 3 the photoreceptor program is hypomethylated and expressed at
-   every level, from OTX2, NRL and NR2E3 to GNAT1, SAG and AIPL1, the mark of activation by
-   demethylation. Figures: `results/figures/pathway_flow.png`, `results/figures/pathway_activity.png`.
+   of activation by mutation. In Group 3 the photoreceptor program is hypomethylated and expressed when
+   compared with the other subgroups, but only part of it is linked to its promoters within subtypes. Figures: `results/figures/pathway_flow.png`, `results/figures/pathway_activity.png`.
 
 7. **Gene roles and literature.** Every gene in the analysis was annotated with its full name,
    oncogene or tumour suppressor status (OncoKB and the COSMIC Cancer Gene Census), Reactome
@@ -237,7 +262,7 @@ is not analysed here.
 
 ### Literature check
 
-Three observations were checked against PubMed (page 9 has the detail). The demethylation-driven
+Three observations were checked against PubMed (appendix A8 has the detail). The
 Group 3 photoreceptor program is consistent with enhancer-level findings (Hovestadt et al. 2014,
 Chen et al. 2025) and with the tumour-associated photoreceptor signature of Gudenas et al. 2026;
 the side-by-side contrast with the mutation-driven Hedgehog and Wnt targets, at promoter level in the
@@ -295,6 +320,8 @@ deterministic backend, and would report the spread instead of one number.
 
 ## References
 
+- Benfatto S et al. Explainable artificial intelligence of DNA methylation-based brain tumor diagnostics.
+  Nat Commun 2025. https://doi.org/10.1038/s41467-025-57078-0
 - Cavalli FMG et al. Intertumoral heterogeneity within medulloblastoma subgroups.
   Cancer Cell 2017. https://doi.org/10.1016/j.ccell.2017.05.005
 - Hovestadt V et al. Robust molecular subgrouping and copy-number profiling of

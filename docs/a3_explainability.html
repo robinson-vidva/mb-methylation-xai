@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>04_explainability</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>a3_explainability</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7796,18 +7796,18 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b56feb61">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3dd5300b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="4.-Explainability">4. Explainability<a class="anchor-link" href="#4.-Explainability">¶</a></h1><p><em>Page 4 of 9.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/03_classification.html">previous: 3. Classification</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/05_methylation_vs_expression.html">next: 5. Methylation versus expression</a></p>
+<h1 id="A3.-Explainability">A3. Explainability<a class="anchor-link" href="#A3.-Explainability">¶</a></h1><p><em>Appendix.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/a2_classification.html">previous: A2. Classification in full</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/a4_methylation_vs_expression.html">next: A4. Methylation versus expression, all tumours together</a></p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5c03459">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0d2ce96">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7827,7 +7827,7 @@ hyper- or hypomethylated at that site relative to the other subgroups.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0356b08d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3443cfb3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7849,7 +7849,7 @@ hyper- or hypomethylated at that site relative to the other subgroups.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e150fb06">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=79ffba1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7875,7 +7875,7 @@ hyper- or hypomethylated at that site relative to the other subgroups.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f165f59">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0eb200e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8374,30 +8374,28 @@ hyper- or hypomethylated at that site relative to the other subgroups.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7610b431">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8f81d2b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The full list, 50 CpGs per subgroup, is in <code>results/tables/top_cpgs_per_group.csv</code>.
-Two things stand out. First, most top CpGs are hypomethylated in their subgroup. Loss of promoter
-methylation switches a gene on, so the model mostly recognises subgroups by programs that are turned
-on, not off. Second, many top CpGs sit in genes of neuronal and developmental identity rather than in
+Two things stand out. First, most top CpGs are hypomethylated in their subgroup. Second, many top CpGs sit in genes of neuronal and developmental identity rather than in
 the known driver genes. This is expected. Drivers such as CTNNB1, PTCH1 or MYC are defined by mutation
 or amplification. Methylation records lineage, and lineage is what separates the subgroups.</p>
-<p>Whether these sites actually control expression is the question of the next page.</p>
+<p>Whether these sites are linked to expression is tested on page 3.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d60582a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e43fd22">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Page 4 of 9.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/03_classification.html">previous: 3. Classification</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/05_methylation_vs_expression.html">next: 5. Methylation versus expression</a></p>
+<p><em>Appendix.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/a2_classification.html">previous: A2. Classification in full</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/a4_methylation_vs_expression.html">next: A4. Methylation versus expression, all tumours together</a></p>
 </div>
 </div>
 </div>

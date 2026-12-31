@@ -12,8 +12,9 @@ python scripts/06_therapy.py
 python scripts/07_networks.py
 python scripts/08_gene_annotation.py
 python scripts/09_expression_layer.py
+python scripts/10_within_subtype.py
 python scripts/make_report.py
-for nb in notebooks/0*.ipynb; do
+for nb in notebooks/*.ipynb; do
   python -m nbconvert --to notebook --execute --inplace "$nb"
 done
-python -m nbconvert --to html --embed-images --output-dir docs notebooks/0*.ipynb
+python -m nbconvert --to html --embed-images --output-dir docs notebooks/*.ipynb

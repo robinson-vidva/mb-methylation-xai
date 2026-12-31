@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>05_methylation_vs_expression</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>a4_methylation_vs_expression</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7796,26 +7796,40 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86cb7a0c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63a1fcd7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="5.-Methylation-versus-expression">5. Methylation versus expression<a class="anchor-link" href="#5.-Methylation-versus-expression">¶</a></h1><p><em>Page 5 of 9.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/04_explainability.html">previous: 4. Explainability</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/06_pathways_and_therapy.html">next: 6. Pathways and therapy</a></p>
+<h1 id="A4.-Methylation-versus-expression,-all-tumours-together">A4. Methylation versus expression, all tumours together<a class="anchor-link" href="#A4.-Methylation-versus-expression,-all-tumours-together">¶</a></h1><p><em>Appendix.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/a3_explainability.html">previous: A3. Explainability</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/a5_pathways_and_therapy.html">next: A5. Pathways and therapy</a></p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24e40cb1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92fea6a4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<blockquote>
+<p><strong>Read with page 3.</strong> This page compares all tumours together. Such a comparison cannot tell a gene
+regulated by its promoter from one that merely differs between subgroups. "Concordant" below means that both
+layers differ between subgroups. The <a href="https://robinson-vidva.github.io/mb-methylation-xai/03_fair_test.html">fair test</a> shows which genes are linked.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2de8348f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>This page is what the matched expression data makes possible. A CpG can be highly discriminative
-without doing anything. If promoter methylation at the model's top sites changes expression of the
-gene, the explanation has biological content.</p>
+without doing anything. This page is the usual check, made across all tumours.</p>
 <p><strong>Method.</strong> For every gene, promoter methylation is the mean beta over its promoter probes (TSS200,
 TSS1500, 5'UTR, first exon). The Spearman correlation (rho) between promoter methylation and expression
 across all 763 tumours is computed for every gene with both measurements. A negative rho means that
@@ -7824,7 +7838,7 @@ over all genes is the background. The genes under the model's top promoter CpGs 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4ea2fc7b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=343d6a8d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7846,7 +7860,7 @@ over all genes is the background. The genes under the model's top promoter CpGs 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=92000c25">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9d1561c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7893,7 +7907,7 @@ over all genes is the background. The genes under the model's top promoter CpGs 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87977c44">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da0e39e1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8085,7 +8099,7 @@ over all genes is the background. The genes under the model's top promoter CpGs 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=448ed0d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40df95f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8093,9 +8107,9 @@ over all genes is the background. The genes under the model's top promoter CpGs 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Across all genes the correlation is centred near zero: for most genes, promoter methylation on this
 array does not track expression. For the genes under the model's top promoter CpGs it is clearly
-negative, with most below -0.3. The sites the classifier relies on are, disproportionately, sites
-where methylation does control expression. Examples with strong anti-correlation include VRK2 (WNT),
-RBM24 and POU2F1 (Group 4) and AIPL1 (Group 3).</p>
+negative, with most below -0.3. Examples with strong anti-correlation include VRK2 (WNT), RBM24 and POU2F1 (Group 4)
+and AIPL1 (Group 3). Within subtypes the median falls from -0.49 to -0.19, and the model's top CpGs
+are not more often linked to expression than its other inputs (page 3).</p>
 <h2 id="Differential-analysis-per-subgroup">Differential analysis per subgroup<a class="anchor-link" href="#Differential-analysis-per-subgroup">¶</a></h2><p>The next step asks the same question subgroup by subgroup, for all genes rather than only the model's.
 For each subgroup against the rest, a Mann-Whitney test is run on promoter methylation and on
 expression for every gene. P-values are corrected for multiple testing with the Benjamini-Hochberg
@@ -8106,7 +8120,7 @@ hypomethylated with expression up, or promoter hypermethylated with expression d
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8d040fca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40ae87ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8204,7 +8218,7 @@ hypomethylated with expression up, or promoter hypermethylated with expression d
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9936c563">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc858fbf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8214,7 +8228,7 @@ hypomethylated with expression up, or promoter hypermethylated with expression d
 GLI2 in SHH and OTX2 in Group 3 and Group 4 are concordant: their promoter is hypomethylated and they
 are strongly expressed in their subgroup. Most other drivers are strongly over-expressed without a
 promoter methylation change, which again says that drivers are switched by mutation or copy number,
-not by methylation. The concordant genes are the input to the pathway and therapy page.</p>
+not by methylation. The concordant genes are the input to appendix A5.</p>
 <h2 id="The-expression-layer-on-its-own">The expression layer on its own<a class="anchor-link" href="#The-expression-layer-on-its-own">¶</a></h2><p>Concordant genes are a minority. Every gene and subgroup falls into one of five categories:
 concordant; <strong>expression only</strong> (expression changed, promoter not); <strong>methylation only</strong> (promoter
 changed, expression not); both changed in the same direction; neither. The counts show how much each
@@ -8222,7 +8236,7 @@ layer carries.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=19ba0d5c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a38c0cfd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8316,7 +8330,7 @@ layer carries.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6055730f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5830165">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8343,7 +8357,7 @@ layer carries.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7403f763">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70bdf5d8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8351,17 +8365,17 @@ layer carries.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Expression-only genes outnumber concordant genes five to seven times.</strong> They are the genes a
 subgroup switches on or off without touching the promoter: through a mutated or amplified driver,
-through enhancers, or through transcription factors that are themselves methylation-controlled.
+through enhancers, or through transcription factors.
 The drivers sit here, as expected: MYCN, PTCH1 and TP53 up in SHH, MYC up in Group 3, SNCAIP up
 in Group 4. So do the classic diagnostic markers. The 22-gene NanoString signature of Northcott et
 al. 2012, the assay used to subgroup clinical FFPE samples, is labelled in the figure: 15 of its
 genes are expression-only, 5 are concordant (EYA1, IMPG2, NRL, EOMES, RBM24), and only OAS1 is not
 differential here. The pipeline recovers the clinical signature without being told, and the split
-says which signature genes are methylation-controlled and which are not.</p>
+says which signature genes also differ in promoter methylation.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e854c95a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8331d649">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8637,7 +8651,7 @@ says which signature genes are methylation-controlled and which are not.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e601494f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=934e8f58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8664,7 +8678,7 @@ says which signature genes are methylation-controlled and which are not.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cbc2000">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c648242">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8682,7 +8696,7 @@ Group 3; synaptic signalling in Group 4, which fits the neuronal lineage propose
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a092c84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=19752975">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8991,26 +9005,26 @@ Group 3; synaptic signalling in Group 4, which fits the neuronal lineage propose
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e6fecc2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea7fb9e8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The division of labour is now explicit. Methylation identifies the lineage and controls a limited set
-of lineage programs. Expression carries the driver output and the diagnostic markers. A classifier can
+<p>The division of labour is now explicit. Methylation identifies the lineage and is linked to the
+expression of a limited set of genes. Expression carries the driver output and the diagnostic markers. A classifier can
 be built on either; the biology needs both.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1a9e42d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc2602ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Page 5 of 9.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/04_explainability.html">previous: 4. Explainability</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/06_pathways_and_therapy.html">next: 6. Pathways and therapy</a></p>
+<p><em>Appendix.</em> <a href="https://robinson-vidva.github.io/mb-methylation-xai/a3_explainability.html">previous: A3. Explainability</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/">index</a> | <a href="https://robinson-vidva.github.io/mb-methylation-xai/a5_pathways_and_therapy.html">next: A5. Pathways and therapy</a></p>
 </div>
 </div>
 </div>

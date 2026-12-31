@@ -8,6 +8,7 @@ Outputs in data/processed:
   body_meth.parquet     samples x genes, mean beta over gene body probes
   expr.parquet          samples x genes, log2 expression (GSE85217)
   external_beta_top.parquet  GSE54880 samples x the same N_FEATURES CpGs
+  external_promoter_meth.parquet  GSE54880 samples x genes, mean beta over promoter probes
   external_labels.csv   GSE54880 sample, group, material (FFPE or frozen)
 """
 import numpy as np
@@ -98,6 +99,12 @@ def main():
     ext_top = ext_b.loc[top].T
     ext_top = ext_top.fillna(beta.loc[top, train_ids].median(axis=1))
     ext_top.to_parquet(PROC / "external_beta_top.parquet")
+    ext_all = ext_b.loc[common]
+    fill = np.median(beta[train_ids].values, axis=1)[:, None]
+    ext_all = pd.DataFrame(np.where(np.isnan(ext_all.values), fill, ext_all.values).astype(np.float32),
+                           index=common, columns=ext_b.columns)
+    gene_level_mean(ext_all, probe_gene_pairs(man, PROMOTER_REGIONS)).loc[ext_top.index].to_parquet(
+        PROC / "external_promoter_meth.parquet")
     ext_meta = read_series_matrix(RAW / "GSE54880_series_matrix.txt.gz").set_index("title")
     ext_labels = pd.DataFrame({
         "group": ext_meta.loc[ext_top.index, "molecular_subgroup"].replace(

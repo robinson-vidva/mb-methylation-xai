@@ -1,0 +1,60 @@
+{
+  "genes": 15331,
+  "marks": 1203,
+  "marks_linked": 112,
+  "marks_unclear": 263,
+  "marks_label": 828,
+  "linked_negative": 101,
+  "linked_positive": 11,
+  "label_with_varying_expression": 235,
+  "marks_unclear_single_group_link": 213,
+  "marks_pooled_ge_0.3": 251,
+  "marks_pooled_ge_0.3_by_status": {
+    "unclear": 109,
+    "linked": 102,
+    "label": 40
+  },
+  "train_links": 118,
+  "train_links_confirmed_in_test": 112,
+  "matched_linked_share": 0.0831255195344971,
+  "swap_pool_linked": 118,
+  "swap_pool_label": 831,
+  "marks_vs_matched_linked": {
+    "share_a": 0.09310058187863675,
+    "share_b": 0.0831255195344971,
+    "n_a": 1203,
+    "n_b": 1203,
+    "odds_ratio": 1.1323189734188817,
+    "fisher_p": 0.4289189926448787
+  },
+  "varying_marks_vs_varying_nonmarks_linked": {
+    "share_a": 0.19237749546279492,
+    "share_b": 0.0708362614195362,
+    "n_a": 551,
+    "n_b": 7115,
+    "odds_ratio": 3.124514000356697,
+    "fisher_p": 7.551871951182599e-19
+  },
+  "varying_marks_status": {
+    "label": 235,
+    "unclear": 210,
+    "linked": 106
+  },
+  "model_cpgs_vs_other_inputs_pooled": {
+    "share_a": 0.47474747474747475,
+    "share_b": 0.4112351458408354,
+    "n_a": 99,
+    "n_b": 5554,
+    "odds_ratio": 1.294035430418968,
+    "fisher_p": 0.21701536439499136
+  },
+  "model_cpgs_vs_other_inputs_within": {
+    "share_a": 0.13131313131313133,
+    "share_b": 0.15430320489737126,
+    "n_a": 99,
+    "n_b": 5554,
+    "odds_ratio": 0.8284849800548153,
+    "fisher_p": 0.6727822423031082
+  },
+  "linked_marks_replicated_in_2_or_more_groups": 108
+}
